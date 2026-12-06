@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=OS-anything Kiosk
+Comment=Restricted Openbox session for kiosks and kids' machines. Only approved applications are available.
+Exec=openbox-session --config-file /usr/share/os-anything/kiosk-rc.xml
+TryExec=openbox-session
+Icon=
+Type=Application
+DesktopNames=OSA-Kiosk
