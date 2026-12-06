@@ -1,28 +1,134 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<openbox_config xmlns="http://openbox.org/3.4/rc">
-  <resistance><strength>10</strength></resistance>
-  <focus><focusNew>yes</focusNew><followMouse>no</followMouse><raiseOnFocus>no</raiseOnFocus></focus>
-  <placement><policy>Smart</policy><center>yes</center></placement>
+<openbox_config xmlns="http://openbox.org/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://openbox.org/ file:///usr/share/openbox/rc.xsd">
+
+  <resistance>
+    <strength>10</strength>
+    <screen_edge_strength>20</screen_edge_strength>
+  </resistance>
+
+  <focus>
+    <focusNew>yes</focusNew>
+    <followMouse>no</followMouse>
+    <focusLast>yes</focusLast>
+    <underMouse>no</underMouse>
+  </focus>
+
+  <placement>
+    <policy>Smart</policy>
+    <center>yes</center>
+    <monitor>Active</monitor>
+  </placement>
+
   <theme>
+    <name>OSA-Classic</name>
     <titleLayout>NLIMC</titleLayout>
     <keepBorder>yes</keepBorder>
-    <animateIconify>no</animateIconify>
+    <animateIconify>yes</animateIconify>
   </theme>
-  <desktops><number>2</number></desktops>
+
+  <desktops>
+    <number>2</number>
+    <firstdesk>1</firstdesk>
+    <names><name>Workspace 1</name><name>Workspace 2</name></names>
+    <popupTime>875</popupTime>
+  </desktops>
+
+  <resize>
+    <drawContents>yes</drawContents>
+    <popupShow>Nonpixel</popupShow>
+  </resize>
+
+  <margins>
+    <top>0</top><bottom>0</bottom><left>0</left><right>0</right>
+  </margins>
+
+  <dock>
+    <position>Top</position>
+    <floatingX>0</floatingX><floatingY>0</floatingY>
+    <stacking>Above</stacking>
+    <direction>Vertical</direction>
+  </dock>
+
   <keyboard>
-    <keybind key="W-Return"><action name="Execute"><command>lxterminal</command></action></keybind>
-    <keybind key="W-e"><action name="Execute"><command>pcmanfm</command></action></keybind>
-    <keybind key="W-r"><action name="Execute"><command>obconf</command></action></keybind>
-    <keybind key="W-i"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-settings</command></action></keybind>
-    <keybind key="W-Escape"><action name="ShowMenu"><menu>root-menu</menu></action></keybind>
-    <keybind key="A-F4"><action name="Close"/></keybind>
-    <keybind key="A-Tab"><action name="NextWindow"/></keybind>
-    <keybind key="C-A-Left"><action name="GoToDesktop"><to>left</to><wrap>yes</wrap></action></keybind>
-    <keybind key="C-A-Right"><action name="GoToDesktop"><to>right</to><wrap>yes</wrap></action></keybind>
+    <chainQuitKey>C-g</chainQuitKey>
+
+    <!-- OS-anything default shortcuts -->
+    <keybind key="W-Return">
+      <action name="Execute"><command>lxterminal</command></action>
+    </keybind>
+    <keybind key="W-e">
+      <action name="Execute"><command>pcmanfm</command></action>
+    </keybind>
+    <keybind key="W-i">
+      <action name="Execute"><command>os-anything-settings</command></action>
+    </keybind>
+    <keybind key="W-Escape">
+      <action name="ShowMenu"><menu>root-menu</menu></action>
+    </keybind>
+    <!-- NEW: rofi launcher -->
+    <keybind key="W-space">
+      <action name="Execute"><command>rofi -show drun -theme sidebar</command></action>
+    </keybind>
+    <!-- NEW: lockscreen -->
+    <keybind key="W-l">
+      <action name="Execute"><command>xlock -mode blank</command></action>
+    </keybind>
+
+    <!-- Standard window management -->
+    <keybind key="A-F4">
+      <action name="Close"/>
+    </keybind>
+    <keybind key="A-Tab">
+      <action name="NextWindow"/>
+    </keybind>
+    <keybind key="A-S-Tab">
+      <action name="PreviousWindow"/>
+    </keybind>
+    <keybind key="W-d">
+      <action name="ToggleShowDesktop"/>
+    </keybind>
+    <keybind key="C-A-Left">
+      <action name="DesktopLeft"/>
+    </keybind>
+    <keybind key="C-A-Right">
+      <action name="DesktopRight"/>
+    </keybind>
   </keyboard>
+
   <mouse>
-    <dragThreshold>8</dragThreshold>
-    <doubleClickTime>200</doubleClickTime>
+    <!-- Right-click on the desktop background opens the root menu -->
+    <context name="Frame">
+      <mousebind button="A-Left" action="Press">
+        <action name="Focus"/><action name="Raise"/>
+      </mousebind>
+      <mousebind button="A-Left" action="Drag">
+        <action name="Move"/>
+      </mousebind>
+      <mousebind button="A-Right" action="Press">
+        <action name="Focus"/><action name="Raise"/>
+      </mousebind>
+    </context>
+    <context name="Desktop">
+      <mousebind button="Right" action="Press">
+        <action name="ShowMenu"><menu>root-menu</menu></action>
+      </mousebind>
+      <mousebind button="Middle" action="Press">
+        <action name="ShowMenu"><menu>client-list-combined-menu</menu></action>
+      </mousebind>
+      <mousebind button="Up" action="DesktopLeft"/>
+      <mousebind button="Down" action="DesktopRight"/>
+    </context>
   </mouse>
-  <applications/>
+
+  <menu>
+    <file>menu.xml</file>
+    <file>/var/lib/openbox/debian-menu.xml</file>
+    <hideDelay>200</hideDelay>
+    <middle>no</middle>
+    <submenuShowDelay>100</submenuShowDelay>
+  </menu>
+
+  <applications>
+  </applications>
+
 </openbox_config>

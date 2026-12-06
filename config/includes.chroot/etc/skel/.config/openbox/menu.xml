@@ -1,22 +1,55 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<openbox_menu xmlns="http://openbox.org/3.4/menu">
+<openbox_menu xmlns="http://openbox.org/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://openbox.org/ file:///usr/share/openbox/menu.xsd">
+
   <menu id="root-menu" label="OS-anything">
-    <item label="Terminal"><action name="Execute"><command>lxterminal</command></action></item>
-    <item label="File Manager"><action name="Execute"><command>pcmanfm</command></action></item>
-    <item label="Text Editor"><action name="Execute"><command>mousepad</command></action></item>
-    <item label="Software Manager"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-software</command></action></item>
-    <item label="Install OS-anything"><action name="Execute"><command>su-to-root -X -c /usr/sbin/debian-installer-launcher</command></action></item>
-    <item label="Control Centre"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-settings</command></action></item>
-    <item label="Home Backup"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-backup</command></action></item>
-    <item label="Recovery Diagnostics"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-recovery</command></action></item>
-    <item label="Hardware Compatibility Check"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-hardware-check</command></action></item>
-    <item label="System Report"><action name="Execute"><command>lxterminal -e sh /usr/local/bin/os-anything-system-report</command></action></item>
-    <item label="System Update"><action name="Execute"><command>lxterminal -e sudo sh /usr/local/bin/os-anything-update</command></action></item>
+    <item label="Terminal">
+      <action name="Execute"><command>lxterminal</command></action>
+    </item>
+    <item label="File manager">
+      <action name="Execute"><command>pcmanfm</command></action>
+    </item>
+    <item label="App launcher (Super+Space)">
+      <action name="Execute"><command>rofi -show drun</command></action>
+    </item>
+    <item label="Web browser">
+      <action name="Execute"><command>x-www-browser</command></action>
+    </item>
     <separator/>
-    <item label="Appearance"><action name="Execute"><command>lxappearance</command></action></item>
-    <item label="Window Settings"><action name="Execute"><command>obconf</command></action></item>
+    <menu id="applications" label="Applications" execute="/usr/share/os-anything/scripts/openbox-menu.sh"/>
+    <menu id="settings" label="Settings">
+      <item label="Control Centre (Super+I)">
+        <action name="Execute"><command>os-anything-settings</command></action>
+      </item>
+      <item label="Theme picker">
+        <action name="Execute"><command>sh /usr/share/os-anything/scripts/theme-picker.sh</command></action>
+      </item>
+      <item label="Display layout">
+        <action name="Execute"><command>arandr</command></action>
+      </item>
+      <item label="Compositor: toggle">
+        <action name="Execute"><command>sh /usr/share/os-anything/scripts/compositor-toggle.sh status</command></action>
+      </item>
+      <item label="Openbox configuration">
+        <action name="Execute"><command>obconf</command></action>
+      </item>
+      <item label="GTK appearance">
+        <action name="Execute"><command>lxappearance</command></action>
+      </item>
+    </menu>
     <separator/>
-    <item label="Reload Openbox"><action name="Reconfigure"/></item>
-    <item label="Exit Session"><action name="Exit"/></item>
+    <item label="System information">
+      <action name="Execute"><command>sh -c 'os-anything-info | lxterminal -e sh -c "cat; read"'</command></action>
+    </item>
+    <item label="Hardware check">
+      <action name="Execute"><command>lxterminal -e os-anything-hardware-check</command></action>
+    </item>
+    <separator/>
+    <item label="Reconfigure Openbox">
+      <action name="Reconfigure"/>
+    </item>
+    <item label="Restart Openbox">
+      <action name="Restart"/>
+    </item>
   </menu>
+
 </openbox_menu>

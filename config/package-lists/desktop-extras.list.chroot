@@ -1,0 +1,10 @@
+# Additional desktop packages for the default image:
+#   - Papirus icon theme for consistent app icons
+#   - rofi keyboard launcher (Super+Space binding in rc.xml)
+#   - arandr multi-monitor layout tool
+#   - picom compositor (off by default; toggled via Control Centre)
+papirus-icon-theme
+rofi
+arandr
+picom
+feh
