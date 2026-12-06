@@ -1,0 +1,10 @@
+[Unit]
+Description=Run OS-anything update check daily
+
+[Timer]
+OnBootSec=15min
+OnUnitActiveSec=24h
+Persistent=true
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,24 @@
+# Services to mask when the OS-anything low-RAM profile is enabled.
+# Each non-comment line is a systemd unit name.
+# Keep networking, X, Openbox, Tint2, PCManFM, LightDM, APT and the
+# update notifier. Mask the rest.
+anacron.service
+apt-daily.service
+apt-daily-upgrade.service
+avahi-daemon.service
+bluetooth.service
+colord.service
+cups.service
+cups-browsed.service
+fwupd.service
+ModemManager.service
+networkd-dispatcher.service
+policykit.service
+rpcbind.service
+rsyslog.service
+smartd.service
+switcheroo.service
+systemd-resolved.service
+udisks2.service
+upower.service
+wpa_supplicant.service

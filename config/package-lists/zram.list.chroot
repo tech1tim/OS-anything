@@ -1,0 +1,3 @@
+# zram compressed swap in RAM. Doubles effective memory on 1-2 GB old machines.
+# Enabled as a systemd service on first boot via the OS-anything zram-swap unit.
+zram-tools

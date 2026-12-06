@@ -1,0 +1,9 @@
+[Unit]
+Description=OS-anything daily update check
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/usr/share/os-anything/scripts/os-anything-update-notifier.sh
+Nice=10
