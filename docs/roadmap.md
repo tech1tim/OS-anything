@@ -2,6 +2,8 @@
 
 This is a plan, not a claim that features already work.
 
+A feature is complete only when implemented, tested and documented accurately. The comprehensive features update (Stage 13) is **implemented and documented** but not yet **tested** in a booted i386 desktop.
+
 ## Stage 1 — Foundation
 - [x] Define Debian-based 32-bit x86 target and Debian support constraint.
 - [x] Establish classic black/white/Debian-red visual direction.
@@ -43,7 +45,7 @@ This is a plan, not a claim that features already work.
 - [x] Add a settings centre, home-directory backup helper and read-only recovery diagnostics.
 - [x] Add a helper to enable optional profiles without editing package lists manually.
 - [ ] Resolve all complete profiles in live-build and test the installed applications.
-- [x] Resolve the default image and all six optional package profiles against Bookworm i386 repositories (runtime installation remains untested).
+- [x] Resolve the default image and all optional package profiles against Bookworm i386 repositories (runtime installation remains untested).
 
 ## Stage 6 — Installer and release
 - [x] Document the Debian Installer live integration request and safe installation procedure.
@@ -121,5 +123,99 @@ This is a plan, not a claim that features already work.
 - [ ] Exercise the actual ISO bootloader and BIOS menu in a VM.
 - [ ] Test the Debian Installer on a disposable virtual disk and boot the installed system.
 - [ ] Capture genuine screenshots and test the graphical Control Centre.
+
+## Stage 13 — Comprehensive features update (implemented, not yet tested)
+
+All 48 features below are **implemented** (code and documentation in the repository) and **indexed** in the README, user-guide and Control Centre. They are NOT yet **tested** in a booted i386 desktop. A feature is marked [x] only when the code exists and is documented; the testing items remain [ ].
+
+### Core OS features
+- [x] zram compressed swap (default-on systemd service, 50% of RAM capped at 2 GiB, LZ4).
+- [x] Live USB persistence helper (casper-rw partition setup script + documentation).
+- [x] Low-RAM boot profile (masks non-essential systemd services below 512 MiB).
+- [x] btrfs snapshot helper (rotating 5-snapshot history, pre-upgrade snapshots).
+- [x] First-boot hardware probe (autostart .desktop entry, suggests the right optional profile).
+- [x] Non-PAE CPU exclusion documentation (full list of excluded and supported processors).
+
+### Update features
+- [x] Unattended security-only upgrades config (off by default, Debian Bookworm security only).
+- [x] Update notifier (daily timer, writes status file for Tint2 tray icon).
+- [x] Safe-upgrade wrapper (btrfs snapshot + post-boot smoke test).
+- [x] Offline update workflow (bundle script on modern machine, apply script on old machine).
+- [x] APT hold list (pins kernel, firmware, X stack, desktop packages to known-good versions).
+
+### Security features
+- [x] Security status (debsecan wrapper reporting unpatched CVEs by severity).
+- [x] AppArmor defaults (curated profiles for os-anything-info and os-anything-backup).
+- [x] ufw firewall front-end (deny incoming, allow outgoing, SSH/Samba/VNC toggles).
+- [x] USBGuard front-end (blocks new USB devices by default until approved).
+- [x] LUKS-encrypted /home installer preseed snippet.
+- [x] ISO signature verification tool (SHA-256 + GPG).
+
+### Apps and profiles
+- [x] Education profile (GCompris, TuxPaint, Stellarium, GeoGebra).
+- [x] Accessibility profile (Orca, Onboard, high-contrast themes).
+- [x] Print-scan profile (CUPS, Simple-scan, HPLIP).
+- [x] Dial-up / modem profile (wvdial, pppconfig, minicom).
+- [x] Flatpak + Flathub opt-in profile.
+- [x] Legacy Wi-Fi firmware profile (Intel, Ralink, Realtek, Broadcom, Atheros).
+- [x] Default image tidy-up (galculator, gnome-screenshot, file-roller, evince, xfce4-notifyd, xfce4-power-manager, xarchiver).
+
+### Desktop design
+- [x] Theme picker with 4 presets (Classic, Soft gray, High contrast, Realme UI 7 inspired).
+- [x] Papirus icon theme bundled in the default image.
+- [x] rofi keyboard launcher bound to Super+Space.
+- [x] Right-click desktop root menu with favorite apps and Settings submenu.
+- [x] picom compositor toggle (off by default).
+- [x] arandr multi-monitor layout tool.
+
+### Settings (Control Centre expansion)
+- [x] Users and groups panel (add/list/delete, passwords, sudo membership).
+- [x] Date/time/NTP panel.
+- [x] Locale and keyboard layout panel.
+- [x] Power management panel (lid close, idle sleep, laptops).
+- [x] Display brightness panel (/sys/class/backlight or xbacklight).
+- [x] Default applications chooser (xdg-mime wrapper).
+
+### BIOS features
+- [x] BIOS inventory tool (dmidecode wrapper).
+- [x] Boot repair tool (grub-install wrapper for MBR reinstall).
+- [x] USB bootability checker (heuristic based on BIOS date, vendor, USB controller count).
+- [x] fwupd check (reports updatable firmware).
+- [x] BIOS boot menu cheat sheet (printable reference for all major vendors).
+- [x] CMOS reset guide (jumper, battery, password backdoor, software methods).
+
+### Miscellaneous features
+- [x] Samba share front-end (one-click LAN file sharing).
+- [x] VNC remote help (one-time-password x11vnc server).
+- [x] Kiosk session (separate Openbox session with only approved apps).
+- [x] Migration assistant (copies user data from Windows/Linux partitions).
+- [x] Battery health report (upower wrapper with Good/Fair/Poor/Bad verdict).
+- [x] Disk health monitor (smartmontools with daily/weekly tests and notifications).
+- [x] Old Wi-Fi firmware loader (detects chipset and installs matching non-free firmware).
+
+### Control Centre menu expansion
+- [x] Expand the Control Centre from 17 to 41 entries organized into 7 groups (Desktop, System, Settings, Security, BIOS, Sharing, Maintenance).
+- [x] Update the fallback text menu and case dispatcher to match.
+- [x] Update enable-profile.sh to recognize 6 new profile names.
+
+### Documentation
+- [x] README rewritten to document all 30+ utilities, 12 profiles, 41-entry Control Centre, security defaults, and 9 new feature guides.
+- [x] User-guide index updated with links to all new feature guides.
+- [x] Control Centre guide rewritten to describe the 41-entry menu.
+- [x] 9 new feature guides added (optional-profiles, desktop-customization, security-hardening, live-usb-persistence, offline-updates, non-pae-exclusion, bios-boot-cheatsheet, cmos-reset-guide, firmware-loader).
+
+### Remaining testing (not yet done)
+- [ ] Boot the ISO with all new packages and verify the desktop starts.
+- [ ] Test each new Control Centre entry interactively.
+- [ ] Verify zram swap activates on boot.
+- [ ] Verify the first-boot hardware probe runs and suggests the right profile.
+- [ ] Verify AppArmor profiles load without breaking the utilities.
+- [ ] Verify USBGuard does not block the keyboard and mouse at boot.
+- [ ] Verify the offline update bundle workflow on a real i386 machine.
+- [ ] Verify the firmware loader installs the right package for at least one old Wi-Fi chipset.
+- [ ] Verify the theme picker applies all 4 presets correctly.
+- [ ] Verify the kiosk session appears in LightDM and restricts the app set.
+- [ ] Verify the migration assistant copies files from a real Windows partition.
+- [ ] Verify the BIOS inventory tool reports correctly on at least one real old motherboard.
 
 A feature is complete only when implemented, tested and documented accurately.
