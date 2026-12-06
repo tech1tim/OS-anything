@@ -1,0 +1,11 @@
+# Optional Flatpak profile. Adds Flatpak + Flathub so users can install
+# modern app versions (Firefox, LibreOffice) that no longer ship fresh
+# builds for i386 Debian 12.
+# Enable with: sh scripts/enable-profile.sh flatpak
+flatpak
+xdg-desktop-portal
+xdg-desktop-portal-gtk
+gnome-software
+
+# flatpak remote-add --if-not-exists flathub https://flathub.org/repo/flathub.flatpakrepo
+# (run this once after install, see docs/optional-profiles.md)

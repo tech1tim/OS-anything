@@ -1,0 +1,11 @@
+# Optional dial-up / modem profile. For users in low-connectivity
+# regions still using dial-up on old hardware. Niche but cheap to ship.
+# Enable with: sh scripts/enable-profile.sh dialup
+wvdial
+pppconfig
+ppp
+minicom
+setserial
+
+# Optional PCMCIA modem support for laptops with a modem slot.
+pcmciautils

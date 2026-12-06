@@ -1,0 +1,15 @@
+# Optional education profile. Aimed at schools and homes with children
+# using old hardware. All applications are lightweight and run on i386.
+# Enable with: sh scripts/enable-profile.sh education
+gcompris
+gcompris-data
+tuxpaint
+tuxpaint-data
+tuxpaint-stamps
+tuxmath
+tuxtype
+gtans
+stellarium
+geogebra
+childsplay
+klavaro

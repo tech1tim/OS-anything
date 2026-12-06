@@ -1,0 +1,13 @@
+# Optional accessibility profile. Adds screen reader, on-screen keyboard,
+# mouse accessibility helpers and a high-contrast GTK theme preset.
+# Enable with: sh scripts/enable-profile.sh accessibility
+orca
+onboard
+at-spi2-core
+mousetweaks
+xclip
+espeak-ng
+espeak-ng-data
+mplayer
+gnome-accessibility-themes
+highcontrast-icon-theme
