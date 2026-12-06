@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=OS-anything first-boot hardware probe
+Comment=Runs once on first login to suggest optional profiles and report basic hardware status.
+Exec=/usr/share/os-anything/scripts/first-boot-probe.sh
+Terminal=false
+NoDisplay=true
+X-GNOME-Autostart-enabled=true

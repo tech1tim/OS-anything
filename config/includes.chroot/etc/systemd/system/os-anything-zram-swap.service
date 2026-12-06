@@ -1,0 +1,13 @@
+[Unit]
+Description=OS-anything zram compressed swap
+DefaultDependencies=no
+After=local-fs.target
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/share/os-anything/scripts/zram-enable.sh
+ExecStop=/usr/share/os-anything/scripts/zram-disable.sh
+
+[Install]
+WantedBy=multi-user.target
