@@ -1,0 +1,19 @@
+# AppArmor profile for the OS-anything system information utility.
+# Read-only access to /proc and /sys; no network, no writes.
+
+#include <tunables/global>
+
+profile os-anything-info /usr/local/bin/os-anything-info {
+  #include <abstractions/base>
+
+  /proc/cpuinfo r,
+  /proc/meminfo r,
+  /proc/uptime r,
+  /proc/version r,
+  /sys/devices/ r,
+
+  /usr/local/bin/os-anything-info r,
+
+  deny network,
+  deny w,
+}

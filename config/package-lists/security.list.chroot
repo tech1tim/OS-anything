@@ -1,0 +1,12 @@
+# Security hardening packages for the default image. These are small
+# and high-value: they protect old machines in shared spaces (libraries,
+# schools, repair shops) without adding measurable RAM cost.
+#
+# Loaded into the default image, not an optional profile.
+apparmor
+apparmor-utils
+auditd
+debsecan
+ufw
+usbguard
+smartmontools

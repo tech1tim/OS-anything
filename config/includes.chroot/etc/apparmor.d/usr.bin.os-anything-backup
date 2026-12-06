@@ -1,0 +1,21 @@
+# Example AppArmor profile for the OS-anything backup helper.
+# Allows reading from /home and writing to user-chosen archive paths;
+# denies network and writing anywhere else.
+
+#include <tunables/global>
+
+profile os-anything-backup /usr/local/bin/os-anything-backup {
+  #include <abstractions/base>
+  #include <abstractions/bash>
+
+  /home/** r,
+  /tmp/** rw,
+  /mnt/** rw,
+  /media/** rw,
+  /usr/local/bin/os-anything-backup r,
+  /bin/tar rix,
+  /bin/gzip rix,
+  /usr/bin/find rix,
+
+  deny network,
+}
