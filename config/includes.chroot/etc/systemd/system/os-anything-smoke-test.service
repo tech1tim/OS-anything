@@ -1,0 +1,12 @@
+[Unit]
+Description=OS-anything post-upgrade smoke test
+After=multi-user.target
+ConditionPathExists=/var/lib/os-anything/pending-smoke-test
+
+[Service]
+Type=oneshot
+ExecStart=/usr/share/os-anything/scripts/smoke-test.sh
+RemainAfterExit=no
+
+[Install]
+WantedBy=multi-user.target

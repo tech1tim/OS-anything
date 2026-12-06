@@ -1,0 +1,24 @@
+# OS-anything APT package pins. Holds the kernel, firmware, X stack and
+# a few other fragile components at the version known to pass the
+# release checklist until each new version has been re-validated.
+# Without this, a routine `apt upgrade` can break a working old machine
+# by pulling in a kernel whose i386 PAE path regressed.
+#
+# To temporarily allow an upgrade of one of these packages, run:
+#   sudo apt-mark unhold <package>
+
+Package: linux-image-686-pae linux-image-686-pae-dbg
+Pin: release a=stable
+Pin-Priority: 1001
+
+Package: firmware-linux firmware-linux-nonfree firmware-iwlwifi firmware-ralink
+Pin: release a=stable
+Pin-Priority: 1001
+
+Package: xserver-xorg-core xserver-xorg-video-vesa xserver-xorg-video-fbdev
+Pin: release a=stable
+Pin-Priority: 1001
+
+Package: openbox tint2 pcmanfm lightdm
+Pin: release a=stable
+Pin-Priority: 1001
