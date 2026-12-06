@@ -1,0 +1,22 @@
+# Optional legacy Wi-Fi firmware profile. Adds non-free firmware
+# packages for common old wireless chipsets that the default image does
+# not bundle.
+#
+# Enable with: sh scripts/enable-profile.sh legacy-firmware
+#
+# Covered chipsets:
+#   - Intel PRO/Wireless 2200BG / 2915ABG (ipw2200)
+#   - Intel PRO/Wireless 3945ABG (ipw3945)
+#   - Ralink RT2500 / RT61 / RT73
+#   - Realtek RTL8188 / RTL8192
+#   - Broadcom BCM43xx (b43 / wl)
+#   - Atheros AR5001 / AR9285 (often free via ath5k/ath9k)
+firmware-ipw2x00
+firmware-iwlwifi
+firmware-ralink
+firmware-realtek
+firmware-b43-installer
+firmware-b43legacy-installer
+firmware-atheros
+b43-fwcutter
+dkms

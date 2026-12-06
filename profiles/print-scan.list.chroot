@@ -1,0 +1,13 @@
+# Optional print and scan profile. Adds CUPS, scanner front-ends and
+# vendor driver packages for common old USB printers.
+# Enable with: sh scripts/enable-profile.sh print-scan
+cups
+cups-client
+cups-pk-helper
+system-config-printer
+printer-driver-gutenprint
+printer-driver-hpcups
+hplip
+simple-scan
+sane-utils
+libsane-hpaio

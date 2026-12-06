@@ -1,4 +1,7 @@
 # Lightweight X11 desktop. Keep applications small and optional.
+# Default image includes a small set of quality-of-life applications:
+# calculator, screenshot tool, archive manager, PDF viewer, notification
+# daemon, power manager for laptops.
 xserver-xorg-core
 xserver-xorg-input-libinput
 xserver-xorg-video-fbdev
@@ -26,3 +29,11 @@ lxpolkit
 gvfs
 gvfs-backends
 udisks2
+# Quality-of-life applications for the default image.
+galculator
+gnome-screenshot
+file-roller
+evince
+xfce4-notifyd
+xfce4-power-manager
+xarchiver

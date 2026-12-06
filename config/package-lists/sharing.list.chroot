@@ -1,0 +1,8 @@
+# File sharing and remote help packages for the default image.
+# Small, high-value for homes with multiple machines and for remote
+# support scenarios.
+samba
+samba-common-bin
+system-config-samba
+x11vnc
+x11vnc-data

@@ -1,0 +1,8 @@
+# BIOS / firmware tools for the default image. Small, high-value for
+# old hardware where BIOS issues are a recurring pain point.
+dmidecode
+fwupd
+fwupd-amd64-signed
+pciutils
+usbutils
+hdparm
